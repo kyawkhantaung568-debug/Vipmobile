@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vip Mobile - Thaton</title>
+
+<style>
+body {font-family: Arial; margin:0; padding:0; background:#f4f4f4;}
+header {background:#111; color:white; padding:20px; text-align:center;}
+
+.brand-buttons {text-align:center; margin:15px;}
+.brand-buttons button {
+  background:#007bff;
+  color:white;
+  padding:8px 15px;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+  margin:5px;
+}
+.brand-buttons button:hover {background:#0056b3;}
+
+.search-box {
+  text-align:center;
+  margin:15px;
+}
+.search-box input {
+  width:80%;
+  max-width:400px;
+  padding:8px;
+  border-radius:5px;
+  border:1px solid #ccc;
+}
+
+.container {padding:20px;}
+
+.card {
+  background:white;
+  padding:15px;
+  margin:15px 0;
+  border-radius:8px;
+  box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.call-btn {
+  background:#28a745;
+  color:white;
+  padding:8px 12px;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.call-btn:hover {background:#1e7e34;}
+
+.footer {
+  background:#111;
+  color:white;
+  text-align:center;
+  padding:15px;
+  margin-top:20px;
+}
+
+a {text-decoration:none;}
+</style>
+
+<script>
+function filterBrand(brand) {
+  var cards = document.getElementsByClassName("card");
+  for (var i = 0; i < cards.length; i++) {
+    if (brand === "all") {
+      cards[i].style.display = "block";
+    } else {
+      if (cards[i].classList.contains(brand)) {
+        cards[i].style.display = "block";
+      } else {
+        cards[i].style.display = "none";
+      }
+    }
+  }
+}
+
+function searchPhone() {
+  var input = document.getElementById("searchInput").value.toLowerCase();
+  var cards = document.getElementsByClassName("card");
+
+  for (var i = 0; i < cards.length; i++) {
+    var title = cards[i].getElementsByTagName("h2")[0].innerText.toLowerCase();
+    if (title.includes(input)) {
+      cards[i].style.display = "block";
+    } else {
+      cards[i].style.display = "none";
+    }
+  }
+}
+</script>
+
+</head>
+<body>
+
+<header>
+<h1>Vip Mobile</h1>
+<p>Quality Phones in Thaton, Mon State</p>
+</header>
+
+<div class="search-box">
+<input type="text" id="searchInput" onkeyup="searchPhone()" placeholder="Search phone model...">
+</div>
+
+<div class="brand-buttons">
+  <button onclick="filterBrand('all')">All</button>
+  <button onclick="filterBrand('redmi')">Redmi</button>
+  <button onclick="filterBrand('oppo')">Oppo</button>
+  <button onclick="filterBrand('iphone')">iPhone</button>
+  <button onclick="filterBrand('second')">Second</button>
+  <button onclick="filterBrand('infinix')">Infinix</button>
+  <button onclick="filterBrand('itel')">itel</button>
+  <button onclick="filterBrand('nubia')">Nubia</button>
+  <button onclick="filterBrand('vivo')">vivo</button>
+  <button onclick="filterBrand('tecno')">Tecno</button>
+</div>
+
+<div class="container">
+
+<!-- Brand New iPhone -->
+<div class="card iphone">
+<h2>iPhone 13 Pro</h2>
+<p>128GB | Graphite | Brand New</p>
+<p><strong>Price:</strong> 1,350,000 MMK</p>
+<a href="tel:09960090226">
+<button class="call-btn">📞 Call to Order</button>
+</a>
+</div>
+
+<!-- Redmi -->
+<div class="card redmi">
+<h2>Redmi Note 13 Pro</h2>
+<p>12GB | 512GB | Brand New</p>
+<p><strong>Price:</strong> 950,000 MMK</p>
+<a href="tel:09960090226">
+<button class="call-btn">📞 Call to Order</button>
+</a>
+</div>
+
+<!-- Oppo -->
+<div class="card oppo">
+<h2>Oppo A78</h2>
+<p>8GB | 256GB | Brand New</p>
+<p><strong>Price:</strong> 780,000 MMK</p>
+<a href="tel:09960090226">
+<button class="call-btn">📞 Call to Order</button>
+</a>
+</div>
+
+<!-- Second Phone -->
+<div class="card second">
+<h2>iPhone 12 (Used)</h2>
+<p>128GB | 90% Clean</p>
+<p><strong>Price:</strong> 750,000 MMK</p>
+<a href="tel:09960090226">
+<button class="call-btn">📞 Call to Order</button>
+</a>
+</div>
+
+</div>
+
+<div class="footer">
+<p>📍 Thaton, Mon State</p>
+<p>📞 09960090226</p>
+<p><a href="https://www.facebook.com/share/1G4vRWQZNi/" target="_blank" style="color:white;">Facebook Page</a></p>
+</div>
+
+</body>
+</html>
+<!-- Floating Call Button -->
+<a href="tel:09960090226" class="floating-call">
+  📞
+</a>
+
+<style>
+.floating-call {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #28a745;
+  color: white;
+  font-size: 24px;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  z-index: 999;
+  animation: pulse 1.5s infinite;
+}
+
+.floating-call:hover {
+  background: #1e7e34;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(40,167,69, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(40,167,69, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(40,167,69, 0); }
+}
+</style>
+<!-- Floating Viber Button -->
+<a href="viber://chat?number=+959960090226" class="floating-viber">
+  V
+</a>
+
+<style>
+.floating-viber {
+  position: fixed;
+  bottom: 90px; /* Call button အပေါ်မှာထားချင်လို့ */
+  right: 20px;
+  background: #7360f2;
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  z-index: 999;
+  animation: pulseViber 1.5s infinite;
+}
+
+.floating-viber:hover {
+  background: #5b4bd1;
+}
+
+@keyframes pulseViber {
+  0% { box-shadow: 0 0 0 0 rgba(115,96,242, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(115,96,242, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(115,96,242, 0); }
+}
+</style>
